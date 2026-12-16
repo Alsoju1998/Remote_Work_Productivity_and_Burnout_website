@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ff">
+  <meta name="description" content="Understand your remote-work wellbeing with machine-learning predictions for burnout and productivity.">
+  <title>RemoteWell — Work well, live well</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="RemoteWell home"><span class="brand-icon">✳</span><span>remote<span>well</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a class="active" href="index.html">Home</a>
+      <a href="assessment.html">Measure wellbeing</a>
+      <a href="agent.html">AI Agent <span class="beta-tag">Later</span></a>
+    </nav>
+    <a class="header-cta" href="assessment.html">Start assessment <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A healthier way to work remotely</div>
+        <h1>Your work matters.<br><span>Your wellbeing does too.</span></h1>
+        <p class="hero-lead">Understand your work patterns with machine-learning insights into burnout risk and productivity — then get practical suggestions to support a healthier workday.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="assessment.html">Measure my wellbeing <span>→</span></a>
+          <a class="button button-quiet" href="agent.html">Explore the AI Agent <span>↗</span></a>
+        </div>
+        <div class="hero-trust"><span class="trust-icon">✓</span> Takes just a few minutes <span class="trust-separator">·</span> No account required</div>
+      </div>
+      <div class="hero-visual">
+        <div class="image-glow"></div>
+        <img src="remote-work-wellbeing-hero.png" alt="Illustration of a person taking a calm break in a bright home office with a laptop, plants and pets">
+        <div class="floating-note note-top"><span class="note-symbol">♡</span><span><strong>Wellbeing first</strong><small>Small steps can matter</small></span></div>
+        <div class="floating-note note-bottom"><span class="note-symbol note-purple">↗</span><span><strong>Data-informed insights</strong><small>Based on your work profile</small></span></div>
+      </div>
+    </section>
+
+    <section class="value-strip container" aria-label="What RemoteWell offers">
+      <article class="value-item"><div class="value-icon purple">⌁</div><div><h3>Burnout insights</h3><p>See the model's predicted burnout category and class probabilities.</p></div></article>
+      <article class="value-item"><div class="value-icon blue">▥</div><div><h3>Productivity estimate</h3><p>Explore the productivity score estimated by your trained model.</p></div></article>
+      <article class="value-item"><div class="value-icon green">✳</div><div><h3>Practical suggestions</h3><p>Get simple, relevant ideas based on your answers and results.</p></div></article>
+    </section>
+
+    <section class="how-section container">
+      <div class="section-heading"><div class="eyebrow">SIMPLE, USEFUL, PERSONAL</div><h2>A little insight can be a good place to start.</h2><p>Three steps to better understand your remote-work routine.</p></div>
+      <div class="steps-grid">
+        <article class="step-card"><div class="step-number">01</div><div class="step-icon">☷</div><h3>Share your work habits</h3><p>Answer a few questions about your role, work schedule, sleep and wellbeing.</p></article>
+        <article class="step-card"><div class="step-number">02</div><div class="step-icon">⌁</div><h3>Get your model results</h3><p>Your information is sent to the trained ML model for burnout and productivity predictions.</p></article>
+        <article class="step-card"><div class="step-number">03</div><div class="step-icon">✳</div><h3>Explore next steps</h3><p>Review the result, understand the probabilities and consider practical suggestions.</p></article>
+      </div>
+    </section>
+
+    <section class="feature-band container">
+      <div class="feature-image"><img src="healthy-workspace-detail.jpg" alt="A calm, plant-filled workspace with a laptop and pets resting nearby"></div>
+      <div class="feature-copy"><div class="eyebrow">BUILT AROUND YOUR ROUTINE</div><h2>Productivity should be sustainable.</h2><p>RemoteWell combines the predictions from your trained machine-learning model with straightforward guidance. It is designed to help you reflect on your work patterns — not to label you or replace professional support.</p><a class="text-link" href="assessment.html">Take the wellbeing assessment <span>→</span></a></div>
+    </section>
+
+    <section class="bottom-cta container"><div><div class="eyebrow">READY WHEN YOU ARE</div><h2>Make space for a healthier workday.</h2><p>Start with a few questions and see what your work patterns may be telling you.</p></div><a class="button button-primary" href="assessment.html">Start my assessment <span>→</span></a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand brand-footer" href="index.html"><span class="brand-icon">✳</span><span>remote<span>well</span></span></a><p>Machine-learning insights for more mindful remote work.</p><span class="footer-disclaimer">Predictions are estimates, not medical advice or a diagnosis.</span></footer>
+  <script src="common.js"></script>
+</body>
+</html>
