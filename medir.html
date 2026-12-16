@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Measure your remote work productivity and burnout indicators.">
+  <title>Measure your levels — Workwell</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">w.</span><span>workwell</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="medir.html">Measure</a><a href="agent.html">AI Assistant</a></nav>
+    <a class="header-cta" href="agent.html">Meet the assistant <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="form-page">
+    <div class="page-intro">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WORK CHECK-IN</p>
+      <h1>Let's understand<br><span>your work rhythm.</span></h1>
+      <p>Fill in the details below to estimate your productivity score and burnout level. Use your typical or most recent work pattern.</p>
+    </div>
+
+    <div class="form-layout">
+      <form id="prediction-form" class="prediction-form">
+        <section class="form-section">
+          <div class="form-section-heading"><span class="section-index">01</span><div><h2>About you & your work</h2><p>A little context to help interpret your routine.</p></div></div>
+          <div class="form-grid">
+            <label class="field"><span>Age</span><input name="age" type="number" min="18" max="100" step="1" placeholder="e.g. 29" required></label>
+            <label class="field"><span>Year</span><input name="year" type="number" min="2000" max="2100" step="1" value="2026" required></label>
+            <label class="field"><span>Industry</span><input name="industry" type="text" maxlength="100" placeholder="e.g. Technology" required></label>
+            <label class="field"><span>Country</span><input name="country" type="text" maxlength="100" placeholder="e.g. Colombia" required></label>
+            <label class="field field-full"><span>Work arrangement</span><select name="work_mode" required><option value="" disabled selected>Select your work mode</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="On-site">On-site</option></select></label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section-heading"><span class="section-index">02</span><div><h2>Your work routine</h2><p>Think about a typical week.</p></div></div>
+          <div class="form-grid">
+            <label class="field"><span>Weekly hours worked</span><input name="weekly_hours_worked" type="number" min="0" max="168" step="0.5" placeholder="e.g. 40" required></label>
+            <label class="field"><span>Tasks completed</span><input name="tasks_completed" type="number" min="0" step="1" placeholder="e.g. 25" required></label>
+            <label class="field"><span>Average sleep hours</span><input name="sleep_hours_avg" type="number" min="0" max="24" step="0.1" placeholder="e.g. 7.5" required></label>
+            <label class="field"><span>Exercise sessions per week</span><input name="exercise_frequency_per_week" type="number" min="0" max="50" step="1" placeholder="e.g. 3" required></label>
+            <label class="field"><span>Mental health score</span><input name="mental_health_score" type="number" min="0" max="100" step="0.1" placeholder="Use the scale from your dataset" required><small>Enter a value on the same scale used to train the model.</small></label>
+            <label class="field"><span>Job satisfaction</span><input name="job_satisfaction" type="number" min="0" max="100" step="0.1" placeholder="Use the scale from your dataset" required><small>Enter a value on the same scale used to train the model.</small></label>
+            <label class="field field-full"><span>Salary (USD)</span><input name="salary_usd" type="number" min="0" step="0.01" placeholder="e.g. 42000" required></label>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <p>Your information is sent to the prediction API to calculate these estimates.</p>
+          <button class="button button-primary" id="submit-button" type="submit">Calculate my results <span>→</span></button>
+        </div>
+        <p id="form-error" class="form-message error-message" role="alert" hidden></p>
+      </form>
+
+      <aside class="form-aside">
+        <div class="aside-card aside-dark"><span class="aside-spark">✳</span><p class="eyebrow">A NOTE ON YOUR RESULTS</p><h3>Data can inform. You define what matters.</h3><p>These predictions are estimates based on a machine learning model. They are not medical advice, a clinical assessment, or a measure of your value as an employee.</p></div>
+        <div class="aside-card"><span class="aside-icon">♡</span><h3>Take it one step at a time.</h3><p>There are no perfect answers here. Share the information as accurately as you can.</p></div>
+      </aside>
+    </div>
+
+    <section id="results" class="results-section" hidden aria-live="polite">
+      <div class="results-heading"><p class="eyebrow">YOUR CHECK-IN RESULTS</p><h2>Here's your snapshot.</h2><p>Use these estimates as a starting point for reflection.</p></div>
+      <div class="result-grid">
+        <article class="result-card productivity-result"><span class="result-label">PREDICTED PRODUCTIVITY SCORE</span><strong id="productivity-value">—</strong><p id="productivity-note">Model estimate</p></article>
+        <article class="result-card burnout-result"><span class="result-label">PREDICTED BURNOUT LEVEL</span><strong id="burnout-value">—</strong><p id="burnout-note">Model classification</p></article>
+      </div>
+      <div id="probabilities" class="probability-card" hidden><h3>Burnout class probabilities</h3><div id="probability-list"></div></div>
+      <div class="results-footer"><p>These results are model predictions, not a diagnosis or professional assessment.</p><a class="button button-dark" href="agent.html">Explore with the assistant <span>→</span></a></div>
+      <button class="text-button" id="again-button" type="button">← Make another prediction</button>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">w.</span><span>workwell</span></a><p>Your work life, in better balance.</p><span>© 2026 Workwell</span></footer>
+
+  <script>
+    // Replace this value with your deployed API URL, without a trailing slash.
+    // Example: const API_BASE_URL = "https://your-api.onrender.com";
+    const API_BASE_URL = "https://remote-work-productivity-and-burnout-api.onrender.com";
+
+    const form = document.getElementById("prediction-form");
+    const submitButton = document.getElementById("submit-button");
+    const errorBox = document.getElementById("form-error");
+    const results = document.getElementById("results");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+      results.hidden = true;
+
+      if (!form.reportValidity()) return;
+
+      const formData = new FormData(form);
+      const payload = {
+        age: Number(formData.get("age")),
+        year: Number(formData.get("year")),
+        weekly_hours_worked: Number(formData.get("weekly_hours_worked")),
+        tasks_completed: Number(formData.get("tasks_completed")),
+        sleep_hours_avg: Number(formData.get("sleep_hours_avg")),
+        exercise_frequency_per_week: Number(formData.get("exercise_frequency_per_week")),
+        mental_health_score: Number(formData.get("mental_health_score")),
+        job_satisfaction: Number(formData.get("job_satisfaction")),
+        salary_usd: Number(formData.get("salary_usd")),
+        industry: String(formData.get("industry")).trim(),
+        country: String(formData.get("country")).trim(),
+        work_mode: formData.get("work_mode")
+      };
+
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Calculating… <span class="loading-dot"></span>';
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/predict`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          const detail = typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || data);
+          throw new Error(detail || `Request failed (${response.status})`);
+        }
+
+        document.getElementById("productivity-value").textContent =
+          Number(data.productivity_score).toFixed(2);
+        document.getElementById("burnout-value").textContent = data.burnout_level;
+        document.getElementById("productivity-note").textContent = "Predicted score from your work profile";
+        document.getElementById("burnout-note").textContent = "Predicted category from your work profile";
+
+        const probabilities = document.getElementById("probabilities");
+        const probabilityList = document.getElementById("probability-list");
+        probabilityList.innerHTML = "";
+        if (data.burnout_probabilities) {
+          Object.entries(data.burnout_probabilities).forEach(([label, probability]) => {
+            const row = document.createElement("div");
+            row.className = "probability-row";
+            const name = document.createElement("span");
+            name.textContent = label;
+            const track = document.createElement("div");
+            track.className = "probability-track";
+            const fill = document.createElement("i");
+            fill.style.width = `${Math.max(0, Math.min(100, Number(probability) * 100))}%`;
+            track.appendChild(fill);
+            const value = document.createElement("strong");
+            value.textContent = `${(Number(probability) * 100).toFixed(1)}%`;
+            row.append(name, track, value);
+            probabilityList.appendChild(row);
+          });
+          probabilities.hidden = false;
+        } else {
+          probabilities.hidden = true;
+        }
+
+        results.hidden = false;
+        results.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        errorBox.textContent = `We couldn't get your prediction. ${error.message}. Check that the API is running and that API_BASE_URL points to it.`;
+        errorBox.hidden = false;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Calculate my results <span>→</span>';
+      }
+    });
+
+    document.getElementById("again-button").addEventListener("click", () => {
+      results.hidden = true;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
