@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7ff">
+  <title>Wellbeing Assessment — RemoteWell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-icon">✳</span><span>remote<span>well</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a class="active" href="assessment.html">Measure wellbeing</a><a href="agent.html">AI Agent <span class="beta-tag">Later</span></a></nav>
+    <a class="header-cta" href="index.html">Back home <span>↗</span></a>
+  </header>
+
+  <main class="container page-main">
+    <section class="page-intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR WELLBEING CHECK-IN</div>
+      <h1>Understand your work patterns.</h1>
+      <p>Share a little about your work routine to receive a burnout prediction, a productivity estimate and suggestions based on your results.</p>
+      <div class="api-indicator" id="apiStatus"><span class="status-dot"></span><span>Connecting to prediction model…</span></div>
+    </section>
+
+    <div class="assessment-layout">
+      <form id="predictionForm" class="assessment-card">
+        <div class="form-title"><div><span class="section-kicker">STEP 1</span><h2>Your work profile</h2><p>All information is used only to generate this prediction.</p></div><span class="form-spark">✳</span></div>
+        <div class="form-section"><h3>Work context</h3><div class="fields-grid">
+          <label>Industry<select id="industry" name="industry" required><option value="">Loading options…</option></select></label>
+          <label>Country<select id="country" name="country" required><option value="">Loading options…</option></select></label>
+          <label>Year<select id="year" name="year" required><option value="">Loading options…</option></select></label>
+          <label>Work arrangement<select id="work_mode" name="work_mode" required><option value="">Loading options…</option></select></label>
+        </div></div>
+        <div class="form-section"><h3>About your routine</h3><div class="fields-grid">
+          <label>Age <span class="field-range">21–59</span><input name="age" type="number" min="21" max="59" step="1" value="30" required></label>
+          <label>Weekly hours worked <span class="field-range">30–60</span><input name="weekly_hours_worked" type="number" min="30" max="60" step="1" value="40" required></label>
+          <label>Tasks completed <span class="field-range">50–119</span><input name="tasks_completed" type="number" min="50" max="119" step="1" value="85" required></label>
+          <label>Average sleep per night <span class="field-range">4–9 hours</span><input name="sleep_hours_avg" type="number" min="4" max="9" step="0.5" value="7" required></label>
+          <label>Exercise frequency <span class="field-range">0–6 days/week</span><input name="exercise_frequency_per_week" type="number" min="0" max="6" step="1" value="3" required></label>
+          <label>Mental health score <span class="field-range">58–100</span><input name="mental_health_score" type="number" min="58" max="100" step="1" value="80" required><small class="input-help">Use the same scale as your dataset.</small></label>
+          <label>Job satisfaction <span class="field-range">5.1–11</span><input name="job_satisfaction" type="number" min="5.1" max="11" step="0.1" value="8" required><small class="input-help">Use the same scale as your dataset.</small></label>
+          <label>Annual salary (USD) <span class="field-range">$30,003–$149,993</span><input name="salary_usd" type="number" min="30003.51" max="149992.76" step="0.01" value="70000" required></label>
+        </div></div>
+        <div id="formError" class="form-error" role="alert"></div>
+        <button class="button button-primary submit-button" id="submitBtn" type="submit">Calculate my results <span>→</span></button>
+        <p class="form-footnote">Your answers are sent securely over HTTPS to the connected prediction API. Please avoid entering identifying information.</p>
+      </form>
+
+      <aside class="assessment-aside">
+        <div class="aside-card">
+          <div class="aside-illustration"><img src="assets/healthy-workspace-detail.jpg" alt=""></div>
+          <div class="eyebrow">A MOMENT FOR YOU</div><h3>Wellbeing is more than a score.</h3><p>Your results are one perspective on the information you share. Use them as a starting point for reflection, not as a diagnosis or a performance evaluation.</p>
+        </div>
+        <div class="aside-tip"><span>♡</span><p><strong>A gentle reminder</strong> Small changes to boundaries, rest and workload can be worth exploring.</p></div>
+      </aside>
+    </div>
+
+    <section id="results" class="results-section" hidden aria-live="polite">
+      <div class="results-heading"><div><div class="eyebrow">STEP 2 · YOUR RESULTS</div><h2>Your wellbeing snapshot</h2><p>Here is what the trained model estimated from your answers.</p></div><button class="button button-outline" id="resetBtn" type="button">Edit answers</button></div>
+      <div class="result-summary-grid">
+        <article class="result-tile burnout-tile"><div class="result-tile-top"><span>Predicted burnout level</span><span class="tile-icon">♡</span></div><div id="burnoutLevel" class="burnout-value">—</div><p id="burnoutSummary" class="result-explanation"></p><p id="confidence" class="confidence-line"></p></article>
+        <article class="result-tile productivity-tile"><div class="result-tile-top"><span>Predicted productivity score</span><span class="tile-icon">▥</span></div><div class="score-value"><strong id="productivityScore">—</strong><span>model estimate</span></div><p id="productivityText" class="result-explanation"></p></article>
+      </div>
+      <article class="result-panel"><div class="panel-heading"><div><h3>Burnout probability breakdown</h3><p>How the classifier distributed its predicted probabilities.</p></div></div><div id="probabilityBars" class="probability-bars"></div></article>
+      <article class="result-panel recommendations-panel"><div class="panel-heading"><div><h3>Suggestions to consider</h3><p>Practical ideas based on your model result and the information you entered.</p></div><span class="recommendation-mark">✳</span></div><ul id="recommendations" class="recommendations-list"></ul><p id="disclaimer" class="result-disclaimer"></p></article>
+      <div class="result-actions"><a href="agent.html" class="button button-outline">Explore the future AI Agent <span>↗</span></a><button id="printBtn" class="button button-primary" type="button">Print my results <span>↗</span></button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-footer" href="index.html"><span class="brand-icon">✳</span><span>remote<span>well</span></span></a><p>Machine-learning insights for more mindful remote work.</p><span class="footer-disclaimer">Predictions are estimates, not medical advice or a diagnosis.</span></footer>
+  <script src="common.js"></script><script src="assessment.js"></script>
+</body>
+</html>
