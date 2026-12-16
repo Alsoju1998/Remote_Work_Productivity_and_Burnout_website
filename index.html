@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Remote Work Productivity & Burnout Predictor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">RW</span><span>RemoteWork<span class="brand-light"> Insights</span></span></a>
+    <span class="api-status" id="apiStatus"><i></i> Connecting to model…</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WORKPLACE WELLBEING ANALYTICS</p>
+      <h1>Understand your <span>work-life patterns.</span></h1>
+      <p class="hero-copy">Explore a model-based estimate of productivity and burnout risk using your work habits and context.</p>
+    </section>
+
+    <section class="layout">
+      <form id="predictionForm" class="form-card">
+        <div class="card-heading">
+          <div><p class="eyebrow">YOUR PROFILE</p><h2>Tell us about your work</h2></div>
+          <span class="required-note">All fields required</span>
+        </div>
+        <div class="form-section">
+          <h3>Work context</h3>
+          <div class="field-grid">
+            <label>Industry<select id="industry" name="industry" required><option value="">Loading industries…</option></select></label>
+            <label>Country<select id="country" name="country" required><option value="">Loading countries…</option></select></label>
+            <label>Year<select id="year" name="year" required><option value="">Loading years…</option></select></label>
+            <label>Work arrangement<select id="work_mode" name="work_mode" required><option value="">Loading work modes…</option></select></label>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Personal and work metrics</h3>
+          <div class="field-grid">
+            <label>Age <span class="hint">21–59</span><input name="age" type="number" min="21" max="59" step="1" value="30" required></label>
+            <label>Weekly hours worked <span class="hint">30–60</span><input name="weekly_hours_worked" type="number" min="30" max="60" step="1" value="40" required></label>
+            <label>Tasks completed <span class="hint">50–119</span><input name="tasks_completed" type="number" min="50" max="119" step="1" value="85" required></label>
+            <label>Average sleep hours <span class="hint">4–9</span><input name="sleep_hours_avg" type="number" min="4" max="9" step="0.5" value="7" required></label>
+            <label>Exercise days per week <span class="hint">0–6</span><input name="exercise_frequency_per_week" type="number" min="0" max="6" step="1" value="3" required></label>
+            <label>Mental health score <span class="hint">58–100</span><input name="mental_health_score" type="number" min="58" max="100" step="1" value="80" required></label>
+            <label>Job satisfaction <span class="hint">5.1–11</span><input name="job_satisfaction" type="number" min="5.1" max="11" step="0.1" value="8" required></label>
+            <label>Annual salary (USD) <span class="hint">$30,003.51–$149,992.76</span><input name="salary_usd" type="number" min="30003.51" max="149992.76" step="0.01" value="70000" required></label>
+          </div>
+        </div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button class="submit-btn" id="submitBtn" type="submit">Generate my prediction <span>→</span></button>
+        <p class="fine-print">Your entries are sent to the prediction API to calculate the result.</p>
+      </form>
+
+      <aside class="side-note">
+        <div class="note-icon">✦</div>
+        <h3>What you'll get</h3>
+        <p>A combined view of your predicted burnout category, productivity score, class probabilities and practical suggestions.</p>
+        <div class="mini-divider"></div>
+        <p class="small-note">The dropdown values are loaded from the categories stored in the trained model. Numeric fields follow the training ranges.</p>
+      </aside>
+    </section>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="results-heading"><div><p class="eyebrow">YOUR MODEL RESULTS</p><h2>Prediction overview</h2></div><button type="button" class="reset-btn" id="resetBtn">New prediction</button></div>
+      <div class="result-grid">
+        <article class="result-card burnout-card"><p class="result-label">PREDICTED BURNOUT LEVEL</p><div id="burnoutLevel" class="burnout-level">—</div><p id="burnoutSummary" class="result-description"></p><div id="confidence" class="confidence"></div></article>
+        <article class="result-card productivity-card"><p class="result-label">PREDICTED PRODUCTIVITY SCORE</p><div class="score-line"><strong id="productivityScore">—</strong><span>model estimate</span></div><p id="productivityText" class="result-description"></p></article>
+      </div>
+      <article class="detail-card">
+        <h3>Burnout probability breakdown</h3>
+        <div id="probabilityBars" class="probability-bars"></div>
+      </article>
+      <article class="detail-card">
+        <h3>Suggestions based on your answers</h3>
+        <ul id="recommendations" class="recommendations"></ul>
+        <p id="disclaimer" class="disclaimer"></p>
+      </article>
+    </section>
+    <footer>Remote Work Productivity & Burnout Predictor <span>Machine learning project</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
