@@ -1,35 +1,19 @@
-# RemoteWell — Website frontend only (root-image version)
+# RemoteWell Website
 
-This version places the image files in the repository root, so you do not need to create or upload an `assets/` folder.
+Upload **all files in this ZIP directly to the root of the website GitHub repository**. Do not place them inside another folder.
 
-## Repository structure
+All assets are also in the repository root, alongside the HTML, CSS and JavaScript files. The HTML references the images by their root-level filenames.
 
-```text
-/
-├── index.html
-├── assessment.html
-├── agent.html
-├── styles.css
-├── common.js
-├── assessment.js
-├── remote-work-wellbeing-hero.png
-└── healthy-workspace-detail.jpg
-```
+## Files
+- `index.html` — homepage
+- `assessment.html` — productivity and wellbeing assessment
+- `agent.html` — AI chat page
+- `styles.css` — shared styles
+- `common.js` — shared site behavior
+- `assessment.js` — assessment and API integration
+- `agent.js` — Groq agent integration
+- `remote-work-wellbeing-hero.png` — homepage hero image
+- `healthy-workspace-detail.jpg` — workspace image
 
-## Uploading to GitHub
-Upload all eight files into the same top-level repository directory. Do not upload the ZIP as the only repository file; extract it first and upload the extracted files.
-
-## Image formats
-- `remote-work-wellbeing-hero.png` — PNG image
-- `healthy-workspace-detail.jpg` — JPEG image
-
-Both are ordinary binary image files. GitHub supports these formats directly; do not convert them to text or rename their extensions.
-
-## API
-The assessment page continues to call:
-`https://remote-work-productivity-and-burnout-api.onrender.com`
-
-The API is not included or modified in this package.
-
-## Deployment
-For a Render Static Site whose files are in the repository root, set the Publish Directory to `.` (or leave it as the root default if that is what your service uses). Keep the files together at the same level.
+## API connection
+Check `assessment.js` and `agent.js` and ensure their API base URL points to the deployed unified RemoteWell API service.
