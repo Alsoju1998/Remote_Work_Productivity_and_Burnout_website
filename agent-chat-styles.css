@@ -1,0 +1,17 @@
+.chat-status{display:inline-flex;margin-top:12px;padding:8px 12px;border-radius:30px;background:#f0eef9;color:#77748f;font-size:11px}
+.chat-status.online{background:#e8f7ef;color:#27845f}.chat-status.offline{background:#fff0f0;color:#b84250}
+.chat-shell{max-width:850px;margin:0 auto 70px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 40px #3430520a}
+.chat-topbar{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.chat-topbar strong,.chat-topbar span{display:block}.chat-topbar strong{font:800 15px Manrope}.chat-topbar span{font-size:10px;color:var(--muted);margin-top:4px}.chat-live-dot{color:var(--green)!important}
+.chat-prompts{display:flex;flex-wrap:wrap;gap:8px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.chat-prompts button{border:1px solid #e2dcff;background:#faf9ff;color:var(--purple);border-radius:20px;padding:9px 12px;font-size:10px;font-weight:700;cursor:pointer}
+.chat-messages{height:390px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px;background:#fcfbff}
+.chat-message{max-width:82%;padding:12px 15px;border-radius:15px;background:#fff;border:1px solid var(--line);align-self:flex-start}
+.chat-message.user{align-self:flex-end;background:#f0edff;border-color:#e5dfff}.chat-message-label{font-size:9px;font-weight:800;color:var(--purple)}
+.chat-message p{font-size:12px;line-height:1.7;color:#55536d;margin:5px 0 0;white-space:pre-wrap}.chat-message.error{border-color:#f0c9cc}
+.chat-composer{display:flex;gap:10px;padding:16px 18px;border-top:1px solid var(--line);align-items:flex-end}
+.chat-composer textarea{flex:1;resize:vertical;min-height:48px;max-height:130px;border:1px solid #e3e0ef;border-radius:12px;padding:13px;color:var(--ink);font:12px "DM Sans",sans-serif;outline:none}
+.chat-composer textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7157e817}.chat-composer .button{min-height:46px}
+.chat-disclaimer{font-size:9px;color:#9998aa;line-height:1.6;padding:0 20px 16px;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.chat-messages{height:55vh;min-height:300px}.chat-message{max-width:94%}.chat-composer{padding:12px}.chat-prompts{padding:12px}}
